@@ -12,5 +12,5 @@ ENV PYTHONUNBUFFERED=1 \
 
 # Sin servidor: este contenedor solo existe para que Ofelia le haga
 # "docker exec" periódicamente (ofelia.job-exec.*), como el resto de jobs
-# puramente batch de tumtumpa (lastfm-scrobbles, bot-orpheus, etc.).
+# puramente batch de tumtumpa (scrobbles, bot-orpheus, etc.).
 CMD ["sleep", "infinity"]
