@@ -55,6 +55,20 @@ Telegram pueden reutilizar el bot admin ya configurado en `bot_conciertos`
 (`ADMIN_BOT_TOKEN`/`ADMIN_CHAT_ID` en su `.env`) — son variables
 independientes aquí para poder apuntar a otro bot si se prefiere.
 
+## Cortes del IMAP de disroot
+
+El IMAP de disroot a veces no responde (`TimeoutError: [Errno 110]` al
+conectar, o `IMAP4.abort: command: LOGIN => socket error: EOF`); el 05-12-2026
+fallaron así 3 pasadas seguidas, a la vez que `bot-conciertos-email-scan`.
+`conectar_imap()` conecta con `timeout` (`IMAP_TIMEOUT`, 30 s) y reintenta
+conexión+LOGIN `IMAP_REINTENTOS` (3) veces con `IMAP_ESPERA` (20 s) entre
+ellas. Si no lo consigue, sale con 0 y suma la pasada en `datos/imap_fallos`
+(`IMAP_FALLOS_FILE`); al llegar a `IMAP_MAX_FALLOS` (3, unas 12 h) pasadas
+seguidas sale con 1 y ofelia avisa. Una conexión buena pone el contador a 0.
+Perder pasadas no pierde correos (solo se miran los UNSEEN). Las credenciales
+malas no se reintentan. Los mensajes de reintento evitan «Error»/«Errno»
+porque ofelia-avisos los marcaría ⚠️. Mismo esquema que `bot_conciertos`.
+
 ## Ejecución manual / pruebas
 
 ```bash
