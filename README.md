@@ -1,9 +1,13 @@
 # discogs_wantlist_notifier
 
-## Instalación con Docker Compose
+Avisa por Telegram de las ofertas de tu wantlist de Discogs: lee los correos que manda Discogs a tu buzón IMAP y te envía cada disco con su estado, vendedor, precio y enlace.
+
+**[Instalación](#instalación)** · **[Uso](#uso)** · [Documentación](https://volteret4.github.io/docs/proyectos/discogs_wantlist_notifier/)
+
+## Instalación
 
 ```bash
-cp .env.example .env
+git clone https://github.com/volteret4/discogs_wantlist_notifier.git && cd discogs_wantlist_notifier && cp .env.example .env
 ```
 
 Rellena `.env` (credenciales y carpetas de tu equipo) y arranca:
@@ -13,6 +17,16 @@ docker compose up -d --build
 ```
 
 Los datos que genera (bases, cachés) se quedan en esta misma carpeta, fuera de git.
+
+## Uso
+
+No tiene web: cada 4 horas mira el correo y manda a Telegram las ofertas nuevas. Solo lee los avisos de Discogs sin leer, y los marca como leídos cuando los ha enviado.
+
+Para probarlo sin enviar ni marcar nada:
+
+```bash
+docker compose exec discogs-wantlist-notifier python3 discogs_wantlist_notifier.py --dry-run
+```
 
 ## Actualizaciones automáticas
 
